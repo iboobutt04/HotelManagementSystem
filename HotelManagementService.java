@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 public class HotelManagementService implements ManagementSystem {
     private final String name;
     private final List<Room> rooms;
-    private final List<Booking> bookings = new ArrayList<>();
+    private final LinkedList<Booking> bookings = new LinkedList<>();
 
     public HotelManagementService(String name) {
         this.name = name;
@@ -116,13 +116,13 @@ public Booking contains(String name, String phone){
         return true;
     }
 
-    // ------------------ Cancel --------------------
+    // ------------------ Cancel A Booking --------------------
     public void remove(Booking b) {
         bookings.remove(b);
         System.out.println("Booking cancelled.");
     }
 
-    // ------------------ List --------------------
+    // ------------------ Display ALL --------------------
     public void reportAll() {
         bookings.forEach(System.out::println);
     }
