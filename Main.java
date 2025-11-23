@@ -57,8 +57,8 @@ public class Main {
     private static void booking() {
         RoomType type = chooseType();
         if (type == null) return;
-        LocalDate in = LocalDate.of(2025,1,1);
-        readFutureDate(in);
+        LocalDate in;
+        readFutureDate(readDate("Enter check-in date (yyyy-MM-dd): "));
         int nights = readInt("Enter number of nights: ");
         LocalDate out = in.plusDays(nights);
 
@@ -83,7 +83,6 @@ public class Main {
         }
     }
     public static LocalDate readFutureDate(LocalDate d) {
-        d = readDate("Enter check-in date (yyyy-MM-dd): ");
         if (!isValidFutureDate(d)) {
             System.out.println("Invalid. Try again.");
             return readFutureDate(d);  // recursion instead of loop
@@ -106,7 +105,7 @@ public class Main {
 
         boolean ok = hotel.checkIn(name, phone, checkInDate); // simplified
         if (!ok) {
-            // message already printed in Hotel.checkIn
+            // message already printed in HotelManagementService.checkIn
         }
     }
 
