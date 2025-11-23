@@ -1,9 +1,9 @@
 
 
 public enum RoomType {
-    STANDARD_1BR(100.0),
-    STANDARD_2BR(200.0),
-    STANDARD_3BR(300.0);
+    Standard_1_Bed(100.0),
+    Standard_2_Bed(200.0),
+    Standard_3_Bed(300.0);
 
     private final double pricePerNight;
 

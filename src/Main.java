@@ -1,5 +1,4 @@
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
@@ -12,7 +11,7 @@ public class Main {
     public static void main(String[] args) {
         while (true) {
             showMenu();
-            String choice = scanner.nextLine().trim();
+            String choice = scanner.nextLine();
             switch (choice) {
                 case "1": booking(); break;
                 case "2": checkIn(); break;
@@ -48,9 +47,9 @@ public class Main {
         System.out.print("Choose: ");
         String t = scanner.nextLine().trim();
         switch (t) {
-            case "1": return RoomType.STANDARD_1BR;
-            case "2": return RoomType.STANDARD_2BR;
-            case "3": return RoomType.STANDARD_3BR;
+            case "1": return RoomType.Standard_1_Bed;
+            case "2": return RoomType.Standard_2_Bed;
+            case "3": return RoomType.Standard_3_Bed;
             default: System.out.println("Invalid."); return null;
         }
     }
@@ -58,16 +57,20 @@ public class Main {
     private static void booking() {
         RoomType type = chooseType();
         if (type == null) return;
-
-        LocalDate in = readDate("Enter check-in date (yyyy-MM-dd): ");
+        LocalDate in = LocalDate.of(2025,1,1);
+        readFutureDate(in);
         int nights = readInt("Enter number of nights: ");
         LocalDate out = in.plusDays(nights);
 
         System.out.print("Enter customer name: ");
         String name = scanner.nextLine();
-
-        String phone = readPhone("Enter phone (10 digits only ): ");
-
+        String phone;
+        do {
+            phone = readPhone("Enter phone (10 digits only ): ");
+            if (!(phone.length()== 10)){
+                System.out.println("Enter phone number again");
+            }
+        }while (!(phone.length() == 10));
         // if multiple same name bookings exist, phone required at check-in; here we require phone for uniqueness
         Customer cust = new Customer(name, phone);
         Booking a = new Booking(cust,in, out);
@@ -79,6 +82,19 @@ public class Main {
             System.out.println("No available rooms for that type/dates.");
         }
     }
+    public static LocalDate readFutureDate(LocalDate d) {
+        d = readDate("Enter check-in date (yyyy-MM-dd): ");
+        if (!isValidFutureDate(d)) {
+            System.out.println("Invalid. Try again.");
+            return readFutureDate(d);  // recursion instead of loop
+        }
+        return d;
+    }
+
+    private static boolean isValidFutureDate(LocalDate date) {
+        return date.isAfter(LocalDate.now());
+    }
+
 
     private static void checkIn() {
         System.out.print("Name: ");
